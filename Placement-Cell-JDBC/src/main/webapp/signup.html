@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Candidate Sign-up</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Placement Cell</h2>
+    <h3>Candidate Registration</h3>
+
+    <p id="message" class="error"></p>
+
+    <form action="signup" method="post">
+
+        <label>Username</label>
+        <input type="text" name="username"
+               maxlength="50" required>
+
+        <label>Password</label>
+        <input type="password" name="password"
+               minlength="8" required>
+
+        <label>Email</label>
+        <input type="email" name="email"
+               maxlength="100" required>
+
+        <label>CGPA</label>
+        <input type="number" name="cgpa"
+               min="0" max="10" step="0.01" required>
+
+        <label>Skills</label>
+        <input type="text" name="skills"
+               maxlength="200" required>
+
+        <label>Company</label>
+        <input type="text" name="company"
+               maxlength="100" required>
+
+        <label>Role</label>
+        <input type="text" name="role"
+               maxlength="100" required>
+
+        <button type="submit">Sign Up</button>
+
+    </form>
+
+    <p>Already registered?
+        <a href="login.html">Login</a>
+    </p>
+
+    <footer>Register Number: YOUR_REG_NO</footer>
+
+</div>
+
+<script>
+const params = new URLSearchParams(location.search);
+
+if (params.has("error")) {
+    document.getElementById("message").textContent =
+        "Username already exists";
+}
+
+if (params.has("invalid")) {
+    document.getElementById("message").textContent =
+        "Please enter valid candidate details";
+}
+</script>
+
+</body>
+</html>
